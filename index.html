@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cricket Auction Control Room</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>Cricket Player Auction</h1>
+        <p>Single-admin control room + live big screen preview.</p>
+      </div>
+      <div class="session-status">
+        <span id="session-name">No session</span>
+        <span id="session-purse">Purse: --</span>
+        <span id="session-state" class="badge muted">inactive</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel">
+        <h2>Session Setup</h2>
+        <form id="session-form" class="form-grid">
+          <label>
+            Session name
+            <input type="text" name="name" placeholder="IPL Mega Auction" required />
+          </label>
+          <label>
+            Initial purse per team
+            <input type="number" name="purse" min="0" step="0.01" value="10000" required />
+          </label>
+          <label>
+            Countdown per player (seconds)
+            <input type="number" name="timer" min="10" step="5" value="60" required />
+          </label>
+          <button type="submit">Create / Update Session</button>
+        </form>
+      </section>
+
+      <section class="panel two-column">
+        <div>
+          <h2>Teams</h2>
+          <form id="team-form" class="inline-form">
+            <input type="text" name="teamName" placeholder="Team name" required />
+            <button type="submit">Add Team</button>
+          </form>
+          <ul id="team-list" class="list"></ul>
+        </div>
+        <div>
+          <h2>Players</h2>
+          <form id="player-form" class="form-grid tiered">
+            <label>
+              Name
+              <input type="text" name="playerName" required />
+            </label>
+            <label>
+              Photo URL
+              <input type="url" name="photoUrl" required />
+            </label>
+            <label>
+              Base price
+              <input type="number" name="basePrice" min="0" step="0.01" required />
+            </label>
+            <label>
+              Statistics (JSON)
+              <textarea
+                name="stats"
+                rows="3"
+                placeholder='{"runs": 12000, "sr": 135}'
+                required
+              ></textarea>
+            </label>
+            <button type="submit">Add Player</button>
+          </form>
+          <div class="import-actions">
+            <button id="load-top-players" type="button">Load top20_players.csv</button>
+            <small>Loads the supplied dataset and auto-fills photos + roles.</small>
+          </div>
+          <div id="player-queue" class="card-list"></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Live Auction Control</h2>
+        <div class="control-grid">
+          <div>
+            <label>
+              Pick player
+              <select id="player-select"></select>
+            </label>
+            <button id="start-bidding" class="secondary">Start Bidding</button>
+            <div id="player-preview" class="player-preview"></div>
+          </div>
+          <div>
+            <label>
+              Bid team
+              <select id="team-select"></select>
+            </label>
+            <label>
+              Bid amount
+              <input type="number" id="bid-amount" min="0" step="0.01" />
+            </label>
+            <button id="update-bid">Update Highest Bid</button>
+          </div>
+          <div class="finalize-stack">
+            <button id="finalize-bid" class="danger">Finalize Winner</button>
+            <button id="reset-bid" class="muted secondary">Reset Timer</button>
+          </div>
+        </div>
+        <div id="current-auction" class="current-auction"></div>
+      </section>
+
+      <section class="panel big-screen-wrapper">
+        <div>
+          <h2>Big Screen Feed (Live)</h2>
+          <div id="big-screen" class="big-screen">
+            <p>No player active.</p>
+          </div>
+        </div>
+        <div>
+          <h2>Bid History</h2>
+          <ul id="bid-history" class="timeline"></ul>
+        </div>
+      </section>
+
+      <section class="panel documentation">
+        <h2>API & WebSocket Reference</h2>
+        <div id="api-reference"></div>
+      </section>
+    </main>
+
+    <footer>
+      <small>Built with vanilla HTML, CSS, JS · WebSocket-ready</small>
+    </footer>
+
+    <script src="app.js" type="module"></script>
+  </body>
+</html>
+
